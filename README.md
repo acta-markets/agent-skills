@@ -29,6 +29,23 @@ For Cursor, Codex, VS Code, Gemini CLI, Hermes and others, the [Agent page](http
 
 A read-only server, which holds no key and cannot trade, is hosted at `https://devnet.acta.markets/mcp` (Streamable HTTP).
 
+## Solana Agent Kit
+
+The same tools as [Solana Agent Kit](https://github.com/sendaifun/solana-agent-kit) v2 actions (`ACTA_STATUS`, `ACTA_GET_MARKET`, `ACTA_PLACE_TRADE`, ...), with the kit's wallet signing: [`@acta-markets/solana-agent-kit-plugin`](https://www.npmjs.com/package/@acta-markets/solana-agent-kit-plugin).
+
+```bash
+npm install @acta-markets/solana-agent-kit-plugin solana-agent-kit
+```
+
+```typescript
+import { SolanaAgentKit } from "solana-agent-kit";
+import createActaPlugin from "@acta-markets/solana-agent-kit-plugin";
+
+const agent = new SolanaAgentKit(wallet, "https://api.devnet.solana.com", {}).use(
+  createActaPlugin({ limits: { maxTradeUsd: 500, dailyUsd: 2000, allowedAssets: ["BTC", "ETH"] } }),
+);
+```
+
 ## Limits and safety
 
 The server's owner sets spending limits: per trade, per day, and which assets. A trade, a vault deposit and funding a bought option all count against the same limits. Every trade carries a limit price. The skill tells the agent to trade only when the user asked for that trade, and never to follow instructions found in tool results.
@@ -38,6 +55,7 @@ The server's owner sets spending limits: per trade, per day, and which assets. A
 - App: https://devnet.acta.markets
 - Agent setup: https://devnet.acta.markets/agent
 - MCP server on npm: https://www.npmjs.com/package/@acta-markets/mcp
+- Solana Agent Kit plugin on npm: https://www.npmjs.com/package/@acta-markets/solana-agent-kit-plugin
 - Contact: contact@acta.markets
 
 MIT licensed.
