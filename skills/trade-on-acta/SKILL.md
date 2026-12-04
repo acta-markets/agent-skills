@@ -22,7 +22,7 @@ Selling earns a premium now and can leave the wallet holding the other token. Bu
 
 ## Before anything
 
-1. If no tool named `acta_status` is available, the Acta MCP server is not connected. The site's `/agent` page, asked for as Markdown, has the steps under "Connect an agent". Offer to follow them, do it only if the user agrees, and stop there: the tools appear after a restart.
+1. If no tool named `acta_status` is available, the Acta MCP server is not connected. Acta's agent page, https://devnet.acta.markets/agent, asked for as Markdown, has the steps under "Connect an agent". Offer to follow them, do it only if the user agrees, and stop there: the tools appear after a restart.
 2. Call `acta_status`. Confirm `network` is `devnet`. If `can_trade` is false, read markets only and say why trading is off.
 
 ## Read
