@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.acta-markets/acta",
+  "title": "Acta",
+  "description": "Options and yield vaults on Solana devnet: quote, trade and use vaults inside your limits.",
+  "websiteUrl": "https://devnet.acta.markets/agent",
+  "repository": {
+    "url": "https://github.com/acta-markets/agent-skills",
+    "source": "github"
+  },
+  "version": "0.5.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@acta-markets/mcp",
+      "version": "0.5.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

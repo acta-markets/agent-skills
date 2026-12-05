@@ -1,0 +1,32 @@
+# Publishes mcp/server.json (Acta's MCP server, @acta-markets/mcp on npm) to the official MCP
+# registry as io.github.acta-markets/acta. GitHub Actions OIDC proves the run belongs to the
+# acta-markets organisation, so no token is stored. Publish the npm version first: the registry
+# checks that the package names this server in its `mcpName`.
+name: Publish to the MCP registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mcp-publisher v1.8.21
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --help > /dev/null
+
+      - name: Validate
+        run: ./mcp-publisher validate mcp/server.json
+
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        run: ./mcp-publisher publish mcp/server.json
