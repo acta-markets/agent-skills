@@ -56,6 +56,8 @@ The server's owner sets spending limits: per trade, per day, and which assets. A
 - Agent setup: https://devnet.acta.markets/agent
 - MCP server on npm: https://www.npmjs.com/package/@acta-markets/mcp
 - Solana Agent Kit plugin on npm: https://www.npmjs.com/package/@acta-markets/solana-agent-kit-plugin
+- MCP registry: `io.github.acta-markets/acta`
+- 8004 agent registry (Solana devnet): agent `4Frd1rV2LxJRd3fZoooRkuo7jwyFeDAho1nFujEiANhG`, registration file `ipfs://bafkreiclour3wymcdiscrl2mk3bfwjkfi3o2izj3mlmvn4ofxpabfgtcja`
 - Contact: contact@acta.markets
 
 MIT licensed.
